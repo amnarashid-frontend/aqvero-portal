@@ -32,36 +32,7 @@ if (session) {
     .map(([k, v]) => `<span>${k}: <strong>${v}</strong></span>`)
     .join("") + `<span>Status: <strong><span class="pill green">${me.status || "Active"}</span></strong></span>`;
 
-  /* ---------- Live clock ---------- */
-  const lcClock = document.getElementById("lc-clock");
-  const lcAmpm = document.getElementById("lc-ampm");
-  const lcDate = document.getElementById("lc-date");
-  const lcStatus = document.getElementById("lc-status");
-
-  function paintLiveClock() {
-    const now = new Date();
-    let h = now.getHours();
-    const ampm = h >= 12 ? "PM" : "AM";
-    h = h % 12 || 12;
-    lcClock.textContent = `${String(h).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
-    lcAmpm.textContent = ampm;
-    lcDate.textContent = now.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
-
-    const open = Store.openTimeLog();
-    if (open) {
-      lcStatus.textContent = `Checked In since ${fmtTime(open.in)}`;
-      lcStatus.className = "pill green";
-    } else {
-      lcStatus.textContent = "Ready to Check In";
-      lcStatus.className = "pill blue";
-    }
-  }
-  paintLiveClock();
-  setInterval(paintLiveClock, 1000);
-
-  /* ---------- Clock in / out with live logging ---------- */
-  const clockBtn = document.getElementById("clock-btn");
-
+  /* ---------- Live clock (shared Royal Blue banner handles ticking + status pill) ---------- */
   function fmtTime(iso) {
     return new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   }
@@ -96,7 +67,6 @@ if (session) {
       showPortalToast(`Checked in at ${fmtTime(entry.in)}. Have a productive day!`, "success");
     }
     paintClock();
-    paintLiveClock();
     paintCalendar();
     paintMonthSummary();
   });
@@ -117,9 +87,7 @@ if (session) {
   }
 
   /* ---------- KPIs (profile attendance + task list) ---------- */
-  const myTasks = Store.getTaskList().filter(
-    (t) => t.assignedTo === (me.name || session.name) || session.username === "intern"
-  );
+  const myTasks = Store.getTaskList().filter((t) => t.assignedTo === (me.name || session.name));
   const done = myTasks.filter((t) => t.status === "Completed").length;
 
   function refreshKPIs() {
@@ -191,6 +159,7 @@ if (session) {
     const present = logs.filter((l) => l.status === "Present").length;
     const leave = logs.filter((l) => l.status === "On Leave").length;
     const absent = logs.filter((l) => l.status === "Absent").length;
+    const weekends = Array.from({ length: new Date(calYear, calMonth + 1, 0).getDate() }, (_, i) => new Date(calYear, calMonth, i + 1).getDay()).filter((d) => d === 0 || d === 6).length;
     const workingDays = logs.length || 1;
     const pct = Math.round((present / workingDays) * 100);
 
@@ -198,6 +167,7 @@ if (session) {
       <div class="cal-sum-row"><span>Present</span><strong style="color:#12805c">${present}</strong></div>
       <div class="cal-sum-row"><span>On Leave</span><strong style="color:#b54708">${leave}</strong></div>
       <div class="cal-sum-row"><span>Absent</span><strong style="color:#d92d20">${absent}</strong></div>
+      <div class="cal-sum-row"><span>Weekends</span><strong style="color:var(--royal-600)">${weekends}</strong></div>
       <div class="cal-sum-row cal-sum-total"><span>Attendance</span><strong>${pct}%</strong></div>`;
   }
 

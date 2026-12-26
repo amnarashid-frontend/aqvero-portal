@@ -184,7 +184,7 @@ function openSignupModal() {
 
 function syncBatchVisibility() {
   const isIntern = suRole.value === "Intern";
-  suBatch.classList.toggle("hidden", !isIntern);
+  document.getElementById("su-batch-wrap").classList.toggle("hidden", !isIntern);
   suDepartmentWrap.classList.toggle("hidden", isIntern);
 }
 
@@ -315,7 +315,7 @@ forgotModal.addEventListener("click", (e) => {
   if (e.target === forgotModal) closeAuthModals();
 });
 
-document.getElementById("fp-send").addEventListener("click", () => {
+document.getElementById("fp-send").addEventListener("click", async () => {
   const errorEl = document.getElementById("fp-error");
   errorEl.textContent = "";
   const email = document.getElementById("fp-email-input").value.trim();
@@ -340,10 +340,12 @@ document.getElementById("fp-send").addEventListener("click", () => {
   fpGeneratedCode = String(Math.floor(100000 + Math.random() * 900000));
 
   const sent = await sendOtpEmail(email, fpGeneratedCode);
-  /* In demo mode (EmailJS not configured) accept the code silently so testing works smoothly. */
+  /* Demo mode (EmailJS not configured): surface the code in the banner so reset works immediately. */
   fpDemoCode = sent ? null : fpGeneratedCode;
 
-  fpCodeHint.innerHTML = `A 6-digit verification code has been sent to <strong>${email}</strong>. Please check your Gmail inbox.`;
+  fpCodeHint.innerHTML = sent
+    ? `A 6-digit verification code has been sent to <strong>${email}</strong>. Please check your Gmail inbox.`
+    : `Verification Code Sent to <strong>${email}</strong> &mdash; Demo Code: <strong>${fpGeneratedCode}</strong>`;
   fpStep1.classList.add("hidden");
   fpStep2.classList.remove("hidden");
   showToast(`A 6-digit verification code was sent to ${email}.`, "success");

@@ -11,8 +11,6 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../css/portal.css" />
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
   </head>
   <body>
     <div class="portal">
@@ -61,43 +59,38 @@
           </section>
 
           <section class="grid-charts" style="margin-bottom: 18px">
-            <div class="card">
+            <div class="card cal-card">
               <div class="card-head">
-                <div style="display: flex; align-items: center; gap: 10px">
-                  <span class="kpi-icon" style="width: 38px; height: 38px; border-radius: 11px" data-icon="chart"></span>
-                  <div>
-                    <h3 class="card-title">KPI Metrics</h3>
-                    <p class="card-sub">Completion vs in-progress vs pending</p>
-                  </div>
+                <div>
+                  <h3 class="card-title">Team Monthly Attendance</h3>
+                  <p class="card-sub">Click any date for that day's intern status</p>
                 </div>
-                <select class="select" id="hr-kpi-range">
-                  <option value="6m" selected>Last 6 months</option>
-                  <option value="quarter">This Quarter</option>
-                  <option value="year">This Year</option>
-                </select>
+                <div class="cal-nav">
+                  <button class="cal-nav-btn" id="cal-prev" aria-label="Previous month">&lt;</button>
+                  <strong id="cal-label"></strong>
+                  <button class="cal-nav-btn" id="cal-next" aria-label="Next month">&gt;</button>
+                  <button class="cal-today-btn" id="cal-today">Today</button>
+                </div>
               </div>
-              <div class="chart-wrap">
-                <canvas id="hrKpiChart"></canvas>
+              <div class="cal-grid cal-head-row">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
               </div>
+              <div class="cal-grid" id="cal-days"></div>
             </div>
 
-            <div class="card">
+            <div class="card cal-summary-card">
               <div class="card-head">
-                <div style="display: flex; align-items: center; gap: 10px">
-                  <span class="kpi-icon green" style="width: 38px; height: 38px; border-radius: 11px" data-icon="check"></span>
-                  <div>
-                    <h3 class="card-title">Attendance Summary</h3>
-                    <p class="card-sub">Company-wide snapshot</p>
-                  </div>
+                <div>
+                  <h3 class="card-title">Daily Status Overview</h3>
+                  <p class="card-sub" id="cal-sum-label"></p>
                 </div>
-                <select class="select" id="hr-att-range">
-                  <option value="today" selected>Today</option>
-                  <option value="week">This Week</option>
-                  <option value="month">This Month</option>
-                </select>
               </div>
-              <div class="chart-wrap tall">
-                <canvas id="hrAttChart"></canvas>
+              <div class="cal-summary" id="cal-summary"></div>
+              <div class="aq-legend cal-legend">
+                <span class="aq-legend-chip"><i style="background: #34d399"></i>Present</span>
+                <span class="aq-legend-chip"><i style="background: #f59e0b"></i>On Leave</span>
+                <span class="aq-legend-chip"><i style="background: #f87171"></i>Absent</span>
+                <span class="aq-legend-chip"><i style="background: var(--royal-100)"></i>Weekend</span>
               </div>
             </div>
           </section>
@@ -172,6 +165,18 @@
       </div>
     </div>
 
+    <!-- Day detail modal -->
+    <div class="modal-backdrop" id="cal-modal">
+      <div class="modal">
+        <h3 id="cal-modal-title">Day Details</h3>
+        <p class="modal-sub" id="cal-modal-sub"></p>
+        <div class="detail-rows" id="cal-modal-rows"></div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="cal-modal-close">Close</button>
+        </div>
+      </div>
+    </div>
+
     <script type="module" src="../components/icons.js"></script>
     <script type="module" src="../js/storage.js"></script>
     <script type="module" src="../js/auth.js"></script>
@@ -179,7 +184,7 @@
     <script type="module" src="../components/sidebar.js"></script>
     <script type="module" src="../components/header.js"></script>
     <script type="module" src="../components/live-clock.js"></script>
-    <script type="module" src="../js/charts.js"></script>
+    <script type="module" src="../js/team-calendar.js"></script>
     <script type="module" src="dashboard.js"></script>
   </body>
 </html>

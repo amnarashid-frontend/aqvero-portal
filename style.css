@@ -564,71 +564,187 @@ body {
   line-height: 1.5;
 }
 
-.auth-modal .field {
-  margin-bottom: 10px;
+/* ---------- Premium auth modals (match login card) ---------- */
+.auth-modal.premium {
+  max-width: 580px;
+  padding: 0;
+  overflow: hidden;
 }
 
-.auth-modal select.field {
-  padding: 0;
+.auth-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 28px;
+  background: linear-gradient(135deg, #0b1e4b, #1e4bb8);
+  color: #ffffff;
+}
+
+.auth-modal-head h3 {
+  color: #ffffff;
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.auth-modal-head .auth-modal-sub {
+  margin: 3px 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.78rem;
+}
+
+.auth-modal-icon {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.auth-modal-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.auth-modal-body {
+  padding: 22px 28px 26px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* Labels always ABOVE inputs - zero overlap */
+.auth-modal .above-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-body);
+  margin-bottom: 6px;
+}
+
+.auth-modal .field.has-label {
+  display: block;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  margin-bottom: 0;
+}
+
+/* 12px rounded inputs with left icons, matching the login card .field */
+.auth-modal .control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: #fbfcfe;
+  padding: 0 14px;
+  height: 48px;
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.auth-modal .control:focus-within {
+  border-color: var(--royal-500);
+  background: #ffffff;
+  box-shadow: var(--shadow-field-focus);
+}
+
+.auth-modal .control .field-icon {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  flex: 0 0 18px;
+  color: var(--text-faint);
+}
+
+.auth-modal .control .field-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.auth-modal .control input,
+.auth-modal .control select {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: var(--text-strong);
+  height: 100%;
+}
+
+.auth-modal .control input:focus,
+.auth-modal .control select:focus {
+  outline: none;
+}
+
+.auth-modal .control select {
   appearance: none;
+  cursor: pointer;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2398a2b3' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 14px center;
+  background-position: right 2px center;
+  padding-right: 22px;
 }
 
-.auth-modal select.field option {
+/* Royal Blue pill styling for the Role & Batch selectors */
+.auth-modal #su-role-wrap .control,
+.auth-modal #su-batch-wrap .control {
+  border-color: var(--royal-100);
+  background: var(--royal-050);
+}
+
+.auth-modal #su-role-wrap .control .field-icon,
+.auth-modal #su-batch-wrap .control .field-icon {
+  color: var(--royal-600);
+}
+
+.auth-modal #su-role-wrap select,
+.auth-modal #su-batch-wrap select {
+  color: var(--royal-600);
+  font-weight: 600;
+}
+
+.auth-modal select option {
   color: var(--text-strong);
   background: #ffffff;
+  font-weight: 500;
 }
 
-.auth-modal .field label.floating-label {
-  position: absolute;
-  left: 14px;
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--text-faint);
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
-  pointer-events: none;
+/* Royal Blue info banner (Reset Password step 2) */
+.auth-modal .code-hint {
+  font-size: 0.8rem;
+  color: var(--royal-600);
+  background: var(--royal-050);
+  border: 1px solid var(--royal-100);
+  border-radius: 12px;
+  padding: 11px 14px;
+  margin-bottom: 14px;
+  line-height: 1.55;
+  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
-.auth-modal .field.filled label.floating-label {
-  top: 6px;
-}
-
-.auth-modal .field label.floating-label {
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.auth-modal .field.filled label.floating-label {
-  transform: translateY(0);
-}
-
-.auth-modal .field.has-label input,
-.auth-modal .field.has-label select {
-  padding-top: 20px;
-  padding-bottom: 6px;
-}
-
-.auth-modal select.field.has-label {
-  padding-top: 0;
-  padding-bottom: 0;
-}
-
-.auth-modal select.field {
-  min-height: 50px;
+.auth-modal .code-hint strong {
+  color: var(--royal-600);
+  font-weight: 700;
 }
 
 .auth-modal .field-error {
   min-height: 0;
-  margin-bottom: 6px;
+  margin: 8px 0 0;
 }
 
 .auth-modal .modal-actions {
   display: flex;
   gap: 10px;
-  margin-top: 14px;
+  margin-top: 18px;
 }
 
 .auth-modal .modal-actions .btn {
@@ -637,120 +753,14 @@ body {
   margin-bottom: 0;
 }
 
-.auth-modal .code-hint {
-  font-size: 0.74rem;
-  color: var(--royal-600);
-  background: var(--royal-050);
-  border: 1px dashed var(--royal-100);
-  border-radius: 10px;
-  padding: 9px 12px;
-  margin-bottom: 12px;
-  line-height: 1.5;
-}
-
-.auth-modal .code-hint strong {
-  letter-spacing: 3px;
-  font-size: 0.86rem;
+@media (max-width: 560px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .hidden {
   display: none !important;
-}
-
-/* ---------- Auth modal label & control polish ---------- */
-/* Labels sit cleanly ABOVE inputs in Sign-Up and Reset Password modals (no overlap) */
-.auth-modal .field.has-label {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 6px;
-  border: none;
-  background: transparent;
-  border-radius: 0;
-}
-
-.auth-modal .field.has-label input,
-.auth-modal .field.has-label select {
-  padding-top: 0;
-  padding-bottom: 0;
-  height: 50px;
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius-field);
-  background: #fbfcfe;
-  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease);
-  width: 100%;
-  font-family: inherit;
-  font-size: 0.9rem;
-  color: var(--text-strong);
-}
-
-.auth-modal .field.has-label input:focus,
-.auth-modal .field.has-label select:focus {
-  outline: none;
-  border-color: var(--royal-500);
-  background: #ffffff;
-  box-shadow: var(--shadow-field-focus);
-}
-
-.auth-modal .field.has-label .floating-label {
-  position: static !important;
-  transform: none !important;
-  top: auto !important;
-  pointer-events: auto;
-  color: var(--text-body);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.2px;
-  text-transform: none;
-  display: block;
-}
-
-/* Royal Blue themed Role & Batch selectors (matches "Submit Request") */
-.auth-modal select.field {
-  border: 1.5px solid var(--royal-100);
-  background-color: var(--royal-050);
-  color: var(--royal-600);
-  font-weight: 600;
-  border-radius: 999px;
-  min-height: 50px;
-  width: 100%;
-  padding: 0 40px 0 18px;
-  cursor: pointer;
-  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease);
-}
-
-.auth-modal select.field:hover,
-.auth-modal select.field:focus {
-  border-color: var(--royal-500);
-  box-shadow: var(--shadow-field-focus);
-  outline: none;
-}
-
-.auth-modal select.field option {
-  color: var(--text-strong);
-  background: #ffffff;
-  font-weight: 500;
-}
-
-/* Clean Royal Blue email notice (no raw code printed on screen) */
-.auth-modal .code-hint {
-  font-size: 0.8rem;
-  color: var(--royal-600);
-  background: var(--royal-050);
-  border: 1px solid var(--royal-100);
-  border-radius: 10px;
-  padding: 11px 14px;
-  margin-bottom: 12px;
-  line-height: 1.55;
-  word-break: break-all;
-  overflow-wrap: anywhere;
-}
-
-.auth-modal .code-hint strong {
-  color: var(--royal-600);
-  letter-spacing: normal;
-  font-size: 0.8rem;
-  word-break: break-all;
-  overflow-wrap: anywhere;
 }
 
 /* Toast */
