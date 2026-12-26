@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mentor Dashboard · Aqvero Technologies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/portal.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+  </head>
+  <body>
+    <div class="portal">
+      <div id="sidebar-root"></div>
+      <div class="main-area">
+        <header id="header-root"></header>
+        <main class="page-content">
+          <div id="live-clock-root" style="margin-bottom: 18px"></div>
+
+          <div class="greeting" style="margin-bottom: 20px">
+            <h1 id="greeting-title">Good Morning</h1>
+            <p id="greeting-date"></p>
+          </div>
+
+          <section class="grid-kpi" style="margin-bottom: 18px">
+            <div class="card kpi">
+              <span class="kpi-icon" data-icon="graduation"></span>
+              <div class="kpi-meta"><strong id="m-kpi-interns">—</strong><span>Assigned Interns</span></div>
+            </div>
+            <div class="card kpi">
+              <span class="kpi-icon green" data-icon="folder"></span>
+              <div class="kpi-meta"><strong>4</strong><span>Active Projects</span></div>
+            </div>
+            <div class="card kpi">
+              <span class="kpi-icon amber" data-icon="clock"></span>
+              <div class="kpi-meta"><strong id="m-kpi-reviews">—</strong><span>Pending Task Reviews</span></div>
+            </div>
+            <div class="card kpi">
+              <span class="kpi-icon red" data-icon="trending"></span>
+              <div class="kpi-meta"><strong id="m-kpi-score">—</strong><span>Avg Intern Score</span></div>
+            </div>
+          </section>
+
+          <section class="grid-charts" style="margin-bottom: 18px">
+            <div class="card">
+              <div class="card-head">
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <span class="kpi-icon" style="width: 38px; height: 38px; border-radius: 11px" data-icon="chart"></span>
+                  <div>
+                    <h3 class="card-title">Assigned Interns KPI Metrics</h3>
+                    <p class="card-sub">Task performance breakdown</p>
+                  </div>
+                </div>
+                <select class="select" id="m-kpi-range">
+                  <option value="6m" selected>Last 6 months</option>
+                  <option value="quarter">This Quarter</option>
+                  <option value="year">This Year</option>
+                </select>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="mKpiChart"></canvas>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <span class="kpi-icon green" style="width: 38px; height: 38px; border-radius: 11px" data-icon="check"></span>
+                  <div>
+                    <h3 class="card-title">Assigned Interns Attendance</h3>
+                    <p class="card-sub">This week</p>
+                  </div>
+                </div>
+                <select class="select" id="m-att-range">
+                  <option value="today" selected>Today</option>
+                  <option value="week">This Week</option>
+                  <option value="month">This Month</option>
+                </select>
+              </div>
+              <div class="chart-wrap tall">
+                <canvas id="mAttChart"></canvas>
+              </div>
+            </div>
+          </section>
+
+          <section class="grid-ops">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">Pending Task Submissions</h3>
+                  <p class="card-sub">Review with approval or revision notes</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Intern</th><th>Task</th><th>Submitted</th><th>Action</th></tr>
+                  </thead>
+                  <tbody id="m-sub-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 18px">
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title">Who's Away</h3>
+                    <p class="card-sub">Your interns on leave</p>
+                  </div>
+                  <span class="count-pill" id="m-away-count">0</span>
+                </div>
+                <div id="m-away-list"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title">Upcoming Deadlines</h3>
+                    <p class="card-sub">Next deliverables</p>
+                  </div>
+                </div>
+                <div class="checklist">
+                  <div class="check-item"><div class="check-text"><strong>Project milestone 3 demo</strong><span>Batch B-2025-01</span></div><span class="day-pill">Today</span></div>
+                  <div class="check-item"><div class="check-text"><strong>December evaluations close</strong><span>All batches</span></div><span class="day-pill soon">Dec 28</span></div>
+                  <div class="check-item"><div class="check-text"><strong>Internship reports due</strong><span>Batch B-2025-02</span></div><span class="day-pill soon">Jan 10</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Review modal -->
+    <div class="modal-backdrop" id="m-review-modal">
+      <div class="modal">
+        <h3 id="m-review-title">Review Submission</h3>
+        <p class="modal-sub" id="m-review-sub"></p>
+        <div class="field">
+          <label for="m-review-notes">Feedback notes</label>
+          <input id="m-review-notes" type="text" placeholder="What should the intern improve?" />
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="m-review-cancel">Cancel</button>
+          <button class="btn btn-ghost" id="m-review-revision" style="border-color: var(--warning); color: var(--warning)">Request Revision</button>
+          <button class="btn btn-success" id="m-review-approve">Approve</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="../components/icons.js"></script>
+    <script type="module" src="../js/storage.js"></script>
+    <script type="module" src="../js/auth.js"></script>
+    <script type="module" src="../js/routing.js"></script>
+    <script type="module" src="../components/sidebar.js"></script>
+    <script type="module" src="../components/header.js"></script>
+    <script type="module" src="../components/live-clock.js"></script>
+    <script type="module" src="../js/charts.js"></script>
+    <script type="module" src="dashboard.js"></script>
+  </body>
+</html>

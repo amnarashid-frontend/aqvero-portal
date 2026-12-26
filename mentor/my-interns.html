@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Interns · Aqvero Technologies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/portal.css" />
+  </head>
+  <body>
+    <div class="portal">
+      <div id="sidebar-root"></div>
+      <div class="main-area">
+        <header id="header-root"></header>
+        <main class="page-content">
+          <div class="page-heading" style="margin-bottom: 20px">
+            <h1>My Interns</h1>
+            <p>Progress overview for the interns assigned to you.</p>
+          </div>
+
+          <section class="summary-strip">
+            <div class="card summary-card">
+              <span class="kpi-icon" data-icon="graduation"></span>
+              <div><strong id="mi-total">—</strong><span>Assigned Interns</span></div>
+            </div>
+            <div class="card summary-card">
+              <span class="kpi-icon green" data-icon="check"></span>
+              <div><strong id="mi-active">—</strong><span>Active</span></div>
+            </div>
+            <div class="card summary-card">
+              <span class="kpi-icon amber" data-icon="trending"></span>
+              <div><strong id="mi-avg">—</strong><span>Avg Score</span></div>
+            </div>
+            <div class="card summary-card">
+              <span class="kpi-icon blue-card" data-icon="calendar"></span>
+              <div><strong id="mi-att">—</strong><span>Avg Attendance</span></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="filter-bar">
+              <div class="search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="search" id="mi-search" placeholder="Search your interns..." />
+              </div>
+              <select class="select" id="mi-dept"></select>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Intern</th>
+                    <th>Department</th>
+                    <th>Batch</th>
+                    <th>Avg Score</th>
+                    <th>Attendance</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="mi-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Profile drawer modal -->
+    <div class="modal-backdrop" id="mi-view-modal">
+      <div class="modal">
+        <h3 id="mi-view-name">Intern Profile</h3>
+        <p class="modal-sub" id="mi-view-sub"></p>
+        <div class="detail-rows" id="mi-view-rows"></div>
+        <div class="modal-actions">
+          <button class="btn btn-primary" onclick="this.closest('.modal-backdrop').classList.remove('open')">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="../components/icons.js"></script>
+    <script type="module" src="../js/storage.js"></script>
+    <script type="module" src="../js/auth.js"></script>
+    <script type="module" src="../js/routing.js"></script>
+    <script type="module" src="../components/sidebar.js"></script>
+    <script type="module" src="../components/header.js"></script>
+    <script type="module" src="my-interns.js"></script>
+  </body>
+</html>

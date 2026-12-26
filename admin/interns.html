@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Intern Management · Aqvero Technologies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/portal.css" />
+  </head>
+  <body>
+    <div class="portal">
+      <div id="sidebar-root"></div>
+      <div class="main-area">
+        <header id="header-root"></header>
+        <main class="page-content">
+          <div class="page-heading" style="margin-bottom: 20px">
+            <h1>Intern Management</h1>
+            <p>Add, edit, assign, and manage every intern in the system.</p>
+          </div>
+
+          <section class="summary-strip">
+            <div class="card summary-card">
+              <span class="kpi-icon" data-icon="graduation"></span>
+              <div><strong id="im-total">—</strong><span>Total Interns</span></div>
+            </div>
+            <div class="card summary-card">
+              <span class="kpi-icon green" data-icon="check"></span>
+              <div><strong id="im-active">—</strong><span>Active Interns</span></div>
+            </div>
+            <div class="card summary-card">
+              <span class="kpi-icon amber" data-icon="clock"></span>
+              <div><strong id="im-pending">—</strong><span>Pending Verification</span></div>
+            </div>
+            <div class="card summary-card">
+              <span class="kpi-icon blue-card" data-icon="award"></span>
+              <div><strong id="im-completed">—</strong><span>Completed</span></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="filter-bar">
+              <div class="search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="search" id="im-search" placeholder="Search by name or email..." />
+              </div>
+              <select class="select" id="im-dept"></select>
+              <select class="select" id="im-batch"></select>
+              <select class="select" id="im-status"></select>
+              <button class="btn btn-primary" id="im-add">+ Add New Intern</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Intern</th>
+                    <th>Department & Position</th>
+                    <th>Batch</th>
+                    <th>Mentor</th>
+                    <th>Duration</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="im-body"></tbody>
+              </table>
+            </div>
+
+            <div class="table-footer">
+              <span id="im-count"></span>
+              <div class="pagination">
+                <button class="page-btn" id="im-prev">‹</button>
+                <span id="im-pages" style="display:flex;gap:6px"></span>
+                <button class="page-btn" id="im-next">›</button>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Add modal -->
+    <div class="modal-backdrop" id="im-add-modal">
+      <div class="modal">
+        <h3>Add New Intern</h3>
+        <p class="modal-sub">Creates a complete intern record.</p>
+        <div id="im-add-body"></div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="im-add-cancel">Cancel</button>
+          <button class="btn btn-primary" id="im-add-save">Add Intern</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit modal -->
+    <div class="modal-backdrop" id="im-edit-modal">
+      <div class="modal">
+        <h3>Edit Intern</h3>
+        <p class="modal-sub">Update details, mentor, batch, or status.</p>
+        <div id="im-edit-body"></div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="im-edit-cancel">Cancel</button>
+          <button class="btn btn-primary" id="im-edit-save">Save Changes</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- View profile modal -->
+    <div class="modal-backdrop" id="im-view-modal">
+      <div class="modal">
+        <h3>Intern Profile</h3>
+        <p class="modal-sub">Full intern record</p>
+        <div class="detail-rows" id="im-view-rows"></div>
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="im-view-close" onclick="this.closest('.modal-backdrop').classList.remove('open')">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete confirmation -->
+    <div class="modal-backdrop" id="im-confirm-modal">
+      <div class="modal">
+        <h3>Delete Intern</h3>
+        <p class="modal-sub" id="im-confirm-text"></p>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="im-confirm-cancel">Cancel</button>
+          <button class="btn btn-danger" id="im-confirm-delete">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="../components/icons.js"></script>
+    <script type="module" src="../js/storage.js"></script>
+    <script type="module" src="../js/auth.js"></script>
+    <script type="module" src="../js/routing.js"></script>
+    <script type="module" src="../components/sidebar.js"></script>
+    <script type="module" src="../components/header.js"></script>
+    <script type="module" src="../js/intern-management.js"></script>
+    <script type="module" src="interns.js"></script>
+  </body>
+</html>

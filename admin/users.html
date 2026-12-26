@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Users & Roles · Aqvero Technologies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/portal.css" />
+  </head>
+  <body>
+    <div class="portal">
+      <div id="sidebar-root"></div>
+      <div class="main-area">
+        <header id="header-root"></header>
+        <main class="page-content">
+          <div class="page-heading" style="margin-bottom: 20px">
+            <h1>Users & Roles</h1>
+            <p>Manage staff accounts, roles, and access.</p>
+          </div>
+
+          <section class="summary-strip">
+            <div class="card summary-card">
+              <span class="kpi-icon" data-icon="users"></span>
+              <div><strong id="us-total">—</strong><span>Total Staff Users</span></div>
+            </div>
+            <div class="card summary-card">
+              <span class="kpi-icon green" data-icon="check"></span>
+              <div><strong id="us-admins">—</strong><span>Admins</span></div>
+            </div>
+            <div class="card summary-card">
+              <span class="kpi-icon amber" data-icon="briefcase"></span>
+              <div><strong id="us-hr">—</strong><span>HR Managers</span></div>
+            </div>
+            <div class="card summary-card">
+              <span class="kpi-icon blue-card" data-icon="graduation"></span>
+              <div><strong id="us-mentors">—</strong><span>Mentors</span></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="filter-bar">
+              <div class="search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="search" id="us-search" placeholder="Search by name or email..." />
+              </div>
+              <select class="select" id="us-role">
+                <option value="all">All Roles</option>
+                <option>Admin</option>
+                <option>HR</option>
+                <option>Mentor</option>
+              </select>
+              <button class="btn btn-primary" id="us-add">+ Add Company User</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Role</th>
+                    <th>Department</th>
+                    <th>Assigned Interns</th>
+                    <th>Account Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="us-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Add / Edit user modal -->
+    <div class="modal-backdrop" id="us-modal">
+      <div class="modal">
+        <h3 id="us-modal-title">Add Company User</h3>
+        <p class="modal-sub" id="us-modal-sub">Creates a staff account with a role.</p>
+        <div id="us-modal-body"></div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="us-cancel">Cancel</button>
+          <button class="btn btn-primary" id="us-save">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="../components/icons.js"></script>
+    <script type="module" src="../js/storage.js"></script>
+    <script type="module" src="../js/auth.js"></script>
+    <script type="module" src="../js/routing.js"></script>
+    <script type="module" src="../components/sidebar.js"></script>
+    <script type="module" src="../components/header.js"></script>
+    <script type="module" src="users.js"></script>
+  </body>
+</html>

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In · Aqvero Technologies</title>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link
+      href="https://googleapis.com"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <meta property="og:image" content="https://bolt.new">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new">
+  </head>
+  <body>
+    <main class="page">
+      <section class="card" aria-label="Aqvero Technologies sign in">
+        <!-- Left welcome panel -->
+        <aside class="panel">
+          <div class="spheres" aria-hidden="true">
+            <span class="sphere sphere-1"></span>
+            <span class="sphere sphere-2"></span>
+            <span class="sphere sphere-3"></span>
+            <span class="sphere sphere-4"></span>
+            <span class="sphere sphere-5"></span>
+            <span class="sphere sphere-6"></span>
+          </div>
+          <div class="panel-content">
+            <div class="brand-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2 3 7v10l9 5 9-5V7l-9-5z" />
+                <path d="M12 22V12" />
+                <path d="m3 7 9 5 9-5" />
+              </svg>
+            </div>
+            <h1 class="panel-title">WELCOME</h1>
+            <p class="panel-subtitle">AQVERO TECHNOLOGIES</p>
+            <p class="panel-tagline">
+              Your journey starts here. Interns and HR staff, sign in to
+              connect, collaborate, and grow with us.
+            </p>
+            <div class="panel-footer">
+              <span class="dot"></span>
+              <span>Empowering people through technology</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right login panel -->
+        <section class="login" aria-label="Login form">
+          <div class="role-switch" role="tablist" aria-label="Choose your role">
+            <button
+              type="button"
+              class="role-btn active"
+              id="tab-intern"
+              role="tab"
+              aria-selected="true"
+              data-role="intern"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10 12 5 2 10l10 5 10-5z" />
+                <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" />
+              </svg>
+              Intern
+            </button>
+            <button
+              type="button"
+              class="role-btn"
+              id="tab-hr"
+              role="tab"
+              aria-selected="false"
+              data-role="hr"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              HR / Admin
+            </button>
+            <span class="role-thumb" aria-hidden="true"></span>
+          </div>
+
+          <h2 class="form-title" id="form-title">Intern Sign In</h2>
+          <p class="form-hint" id="form-hint">
+            Sign in with the credentials provided by HR.
+          </p>
+
+          <form id="login-form" novalidate>
+            <div class="field" id="field-user">
+              <span class="field-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="User Name"
+                autocomplete="username"
+              />
+            </div>
+            <p class="field-error" id="error-user" role="alert"></p>
+
+            <div class="field" id="field-pass">
+              <span class="field-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </span>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Password"
+                autocomplete="current-password"
+              />
+              <button
+                type="button"
+                class="toggle-pass"
+                id="toggle-pass"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                SHOW
+              </button>
+            </div>
+            <p class="field-error" id="error-pass" role="alert"></p>
+
+            <div class="options-row">
+              <label class="remember">
+                <input type="checkbox" id="remember" />
+                <span class="checkbox-mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m5 13 4 4L19 7" />
+                  </svg>
+                </span>
+                Remember me
+              </label>
+              <a href="#" class="forgot" id="forgot-link">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="submit-btn">
+              Sign In as Intern
+            </button>
+
+            <button type="button" class="btn btn-secondary" id="other-btn">
+              Sign in with other
+            </button>
+          </form>
+
+          <p class="signup-line">
+            Don't have an account? <a href="#" id="contact-hr">Request Sign Up</a>
+          </p>
+        </section>
+      </section>
+
+      <!-- Sign-Up Request modal -->
+      <div class="auth-modal-backdrop" id="signup-modal">
+        <div class="auth-modal">
+          <h3>Request Sign Up</h3>
+          <p class="auth-modal-sub">Submit your details and the Admin will approve your account. You can sign in once approved.</p>
+          <div class="field has-label" id="su-name">
+            <label class="floating-label" for="su-name-input">Full Name</label>
+            <input type="text" id="su-name-input" placeholder=" " autocomplete="name" />
+          </div>
+          <div class="field has-label" id="su-email">
+            <label class="floating-label" for="su-email-input">Email Address</label>
+            <input type="email" id="su-email-input" placeholder=" " autocomplete="email" />
+          </div>
+          <div class="field has-label" id="su-username">
+            <label class="floating-label" for="su-username-input">Username</label>
+            <input type="text" id="su-username-input" placeholder=" " autocomplete="username" />
+          </div>
+          <div class="field has-label" id="su-password">
+            <label class="floating-label" for="su-password-input">Password</label>
+            <input type="password" id="su-password-input" placeholder=" " autocomplete="new-password" />
+          </div>
+          <select class="field has-label" id="su-role" aria-label="Role">
+            <option value="Intern" selected>Intern</option>
+            <option value="Mentor">Mentor</option>
+            <option value="HR">HR</option>
+          </select>
+          <div class="field has-label hidden" id="su-department-wrap">
+            <label class="floating-label" for="su-department">Department</label>
+            <input type="text" id="su-department" placeholder=" " />
+          </div>
+          <select class="field has-label" id="su-batch" aria-label="Batch">
+            <option value="" selected>Select Batch</option>
+            <option>B-2025-01</option>
+            <option>B-2025-02</option>
+            <option>B-2025-03</option>
+            <option>B-2026-01</option>
+          </select>
+          <p class="field-error" id="su-error" role="alert"></p>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" id="su-cancel">Cancel</button>
+            <button type="button" class="btn btn-primary" id="su-submit">Submit Request</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Forgot Password modal -->
+      <div class="auth-modal-backdrop" id="forgot-modal">
+        <div class="auth-modal">
+          <h3>Reset Password</h3>
+          <p class="auth-modal-sub">Enter your registered email address. We'll send you a 6-digit verification code.</p>
+
+          <div id="fp-step-1">
+            <div class="field has-label" id="fp-email">
+              <label class="floating-label" for="fp-email-input">Registered Email Address</label>
+              <input type="email" id="fp-email-input" placeholder=" " autocomplete="email" />
+            </div>
+            <p class="field-error" id="fp-error" role="alert"></p>
+            <div class="modal-actions">
+              <button type="button" class="btn btn-secondary" id="fp-cancel">Cancel</button>
+              <button type="button" class="btn btn-primary" id="fp-send">Send Code</button>
+            </div>
+          </div>
+
+          <div id="fp-step-2" class="hidden">
+            <div class="code-hint" id="fp-code-hint"></div>
+            <div class="field has-label" id="fp-code">
+              <label class="floating-label" for="fp-code-input">6-Digit Verification Code</label>
+              <input type="text" id="fp-code-input" placeholder=" " inputmode="numeric" maxlength="6" />
+            </div>
+            <div class="field has-label" id="fp-newpass">
+              <label class="floating-label" for="fp-newpass-input">New Password</label>
+              <input type="password" id="fp-newpass-input" placeholder=" " autocomplete="new-password" />
+            </div>
+            <p class="field-error" id="fp-error-2" role="alert"></p>
+            <div class="modal-actions">
+              <button type="button" class="btn btn-secondary" id="fp-back">Back</button>
+              <button type="button" class="btn btn-primary" id="fp-reset">Reset Password</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Success / feedback toast -->
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <script type="module" src="/js/storage.js"></script>
+    <script type="module" src="/js/auth.js"></script>
+    <script type="module" src="/js/routing.js"></script>
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>

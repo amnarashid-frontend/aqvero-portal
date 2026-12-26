@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard · Aqvero Technologies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/portal.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="portal">
+      <div id="sidebar-root"></div>
+      <div class="main-area">
+        <header id="header-root"></header>
+        <main class="page-content">
+          <div id="live-clock-root" style="margin-bottom: 18px"></div>
+
+          <div class="page-heading" style="margin-bottom: 20px">
+            <h1>Admin Dashboard</h1>
+            <p>Overview of interns, batches, attendance, and operations.</p>
+          </div>
+
+          <!-- KPI cards -->
+          <section class="grid-kpi" id="kpi-row">
+            <div class="card kpi">
+              <span class="kpi-icon" data-icon="graduation"></span>
+              <div class="kpi-meta">
+                <strong id="kpi-total">—</strong>
+                <span>Total Interns</span>
+                <span class="trend up" id="kpi-total-trend"></span>
+              </div>
+            </div>
+            <div class="card kpi">
+              <span class="kpi-icon green" data-icon="check"></span>
+              <div class="kpi-meta">
+                <strong id="kpi-active">—</strong>
+                <span>Active Interns</span>
+                <span class="trend up" id="kpi-active-trend"></span>
+              </div>
+            </div>
+            <div class="card kpi">
+              <span class="kpi-icon amber" data-icon="briefcase"></span>
+              <div class="kpi-meta">
+                <strong id="kpi-batches">—</strong>
+                <span>Active Batches & Projects</span>
+              </div>
+            </div>
+            <div class="card kpi">
+              <span class="kpi-icon red" data-icon="percent"></span>
+              <div class="kpi-meta">
+                <strong id="kpi-attendance">—</strong>
+                <span>Overall Attendance Rate</span>
+                <span class="trend up">+2.1% this month</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Charts -->
+          <section class="grid-charts">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">Batch-Wise Attendance & Task Completion</h3>
+                  <p class="card-sub">Active batch performance at a glance</p>
+                </div>
+                <div class="chart-toolbar">
+                  <button class="btn-mini" id="batch-metric-att" style="border-color: var(--royal-600); background: var(--royal-600); color: #fff">Attendance %</button>
+                  <button class="btn-mini" id="batch-metric-task">Task Completion %</button>
+                </div>
+              </div>
+              <div id="batch-bars"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">Interns by Department & Status</h3>
+                  <p class="card-sub">Live distribution snapshot</p>
+                </div>
+              </div>
+              <div class="chart-wrap tall">
+                <canvas id="deptChart"></canvas>
+              </div>
+              <div id="dept-legend" style="margin-top: 14px"></div>
+            </div>
+          </section>
+
+          <section class="card" style="margin-bottom: 22px">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Monthly Internship Performance & Completion Trend</h3>
+                <p class="card-sub">Average evaluation score vs task completion rate — last 6 months</p>
+              </div>
+              <div class="chart-toolbar">
+                <select class="select" id="trend-metric">
+                  <option value="both" selected>All Metrics</option>
+                  <option value="score">Score Only</option>
+                  <option value="completion">Completion Only</option>
+                </select>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="trendChart"></canvas>
+            </div>
+          </section>
+
+          <!-- Bottom operations -->
+          <section class="grid-ops">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">Pending Account Registrations</h3>
+                  <p class="card-sub">Approve or reject new sign-up requests</p>
+                </div>
+                <span class="count-pill" id="pending-reg-count">0</span>
+              </div>
+              <div id="pending-reg-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">Recent Interns & Pending Approvals</h3>
+                  <p class="card-sub">Review and take action on new applications</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Intern</th>
+                      <th>Department</th>
+                      <th>Batch</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="intern-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">Quick Actions & Announcements</h3>
+                  <p class="card-sub">Common tasks and the latest updates</p>
+                </div>
+              </div>
+              <div class="quick-grid" id="quick-grid"></div>
+              <div id="announce-feed"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Quick Action modal -->
+    <div class="modal-backdrop" id="quick-modal">
+      <div class="modal">
+        <h3 id="quick-modal-title">Add Intern</h3>
+        <p class="modal-sub" id="quick-modal-sub">Creates a pending intern record visible to HR.</p>
+        <div id="quick-modal-body"></div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="quick-cancel">Cancel</button>
+          <button class="btn btn-primary" id="quick-save">Create</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Review / details modal -->
+    <div class="modal-backdrop" id="review-modal">
+      <div class="modal">
+        <h3 id="review-title">Intern Details</h3>
+        <p class="modal-sub" id="review-sub">Full intern record</p>
+        <div class="detail-rows" id="review-rows"></div>
+        <div class="modal-actions" id="review-actions"></div>
+      </div>
+    </div>
+
+    <script type="module" src="../components/icons.js"></script>
+    <script type="module" src="../js/storage.js"></script>
+    <script type="module" src="../js/auth.js"></script>
+    <script type="module" src="../js/routing.js"></script>
+    <script type="module" src="../components/sidebar.js"></script>
+    <script type="module" src="../components/header.js"></script>
+    <script type="module" src="../components/live-clock.js"></script>
+    <script type="module" src="dashboard.js"></script>
+  </body>
+</html>
