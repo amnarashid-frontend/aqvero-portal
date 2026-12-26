@@ -32,7 +32,8 @@ if (session) {
     const active = interns.filter((i) => i.status === "Active").length;
     document.getElementById("kpi-total").textContent = total * 20 + 4; /* demo scale */
     document.getElementById("kpi-active").textContent = active * 16 + 2;
-    document.getElementById("kpi-batches").textContent = 14;
+    const activeBatches = window.AQStore.getBatches().filter((b) => b.status === "Active").length;
+    document.getElementById("kpi-batches").textContent = activeBatches * 3 + 2; /* demo scale, batch-synced */
     document.getElementById("kpi-attendance").textContent = "91.4%";
     document.getElementById("kpi-total-trend").textContent = "+12% this month";
     document.getElementById("kpi-active-trend").textContent = "+8% this month";
@@ -301,7 +302,7 @@ if (session) {
         { id: "qa-name", label: "Full Name", type: "text" },
         { id: "qa-email", label: "Email", type: "email" },
         { id: "qa-dept", label: "Department", type: "select", options: ["Web Development", "AI & Machine Learning", "UI/UX Design", "App Development"] },
-        { id: "qa-batch", label: "Batch", type: "select", options: ["B-2025-01", "B-2025-02", "B-2025-03"] },
+        { id: "qa-batch", label: "Batch", type: "select", options: window.AQStore.getBatches().map((b) => b.batchName) },
       ],
       save() {
         const name = document.getElementById("qa-name").value.trim();
@@ -329,7 +330,7 @@ if (session) {
       sub: "Assigns a task to the selected batch.",
       fields: [
         { id: "qa-task-title", label: "Task Title", type: "text" },
-        { id: "qa-task-batch", label: "Assign to Batch", type: "select", options: ["B-2025-01", "B-2025-02", "B-2025-03"] },
+        { id: "qa-task-batch", label: "Assign to Batch", type: "select", options: window.AQStore.getBatches().map((b) => b.batchName) },
         { id: "qa-task-due", label: "Due Date", type: "date" },
       ],
       save() {
@@ -356,6 +357,13 @@ if (session) {
           showPortalToast("Batch name is required.", "error");
           return false;
         }
+        window.AQStore.addBatch({
+          batchName: name,
+          department: document.getElementById("qa-batch-dept").value,
+          startDate: document.getElementById("qa-batch-start").value || new Date().toISOString().slice(0, 10),
+          assignedMentor: "Hamza Siddiqui",
+        });
+        paintKPIs();
         showPortalToast(`Batch "${name}" created.`, "success");
         return true;
       },
@@ -462,12 +470,46 @@ if (session) {
 
     if (approveBtn) {
       window.AQAuth.approveRegistration(id);
+      /* Role-specific sync so approved users appear in every module immediately */
+      const acct = {
+        name: request.name,
+        email: request.email,
+        role: request.role,
+        department: request.department || "",
+        batch: request.batch || "",
+      };
+      if (acct.role === "intern") {
+        const dept = acct.department || "Web Development";
+        window.AQStore.addIntern({
+          name: acct.name,
+          email: acct.email,
+          department: dept,
+          batch: acct.batch || "B-2025-01",
+          status: "Active",
+          joined: new Date().toISOString().slice(0, 10),
+          mentor: "Hamza Siddiqui",
+          position: dept + " Intern",
+          duration: "3 Months",
+          score: 80,
+        });
+      } else {
+        window.AQStore.addUser({
+          name: acct.name,
+          email: acct.email,
+          role: acct.role,
+          department: acct.department || "General",
+          status: "Active",
+        });
+      }
       window.AQStore.addNotification({
         text: `Registration approved: ${request.name} can now sign in as ${request.role}.`,
         time: "Just now",
         unread: true,
       });
       showPortalToast(`${request.name} approved — they can now sign in.`, "success");
+      paintKPIs();
+      paintTable();
+      buildDeptChart();
     } else {
       window.AQStore.removePendingRegistration(id);
       showPortalToast(`${request.name}'s registration request was rejected.`, "success");

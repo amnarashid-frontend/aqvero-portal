@@ -129,6 +129,14 @@ const SEED = {
 
   timeLogs: [],
 
+  /* ----- Internship batches ----- */
+  batches: [
+    { id: "b-001", batchName: "B-2025-01", department: "Web Development", assignedMentor: "Hamza Siddiqui", startDate: "2025-10-01", endDate: "2025-12-31", internCount: 2, status: "Active" },
+    { id: "b-002", batchName: "B-2025-02", department: "AI & Machine Learning", assignedMentor: "Meera Iyer", startDate: "2025-11-15", endDate: "2026-02-14", internCount: 2, status: "Active" },
+    { id: "b-003", batchName: "B-2025-03", department: "UI/UX Design", assignedMentor: "Hamza Siddiqui", startDate: "2025-12-01", endDate: "2026-05-31", internCount: 1, status: "Upcoming" },
+    { id: "b-004", batchName: "B-2026-01", department: "App Development", assignedMentor: "Meera Iyer", startDate: "2026-01-06", endDate: "2026-06-30", internCount: 1, status: "Completed" },
+  ],
+
   /* ----- Sign-up requests awaiting Admin approval ----- */
   pendingRegistrations: [],
 
@@ -269,13 +277,79 @@ window.AQStore = {
   getLeaveRequests() {
     return safe(db.leaveRequests, []);
   },
-  setLeaveStatus(id, status) {
+  addLeaveRequest(req) {
+    const item = {
+      id: nextId("l", db.leaveRequests || []),
+      internId: "",
+      name: "",
+      department: "",
+      leaveType: "Casual Leave",
+      from: "",
+      to: "",
+      reason: "",
+      status: "Pending",
+      remarks: "",
+      ...req,
+    };
+    db.leaveRequests.unshift(item);
+    persist();
+    return item;
+  },
+  setLeaveStatus(id, status, remarks) {
     const req = db.leaveRequests.find((l) => l.id === id);
     if (req) {
       req.status = status;
+      if (remarks !== undefined) req.remarks = remarks;
       persist();
     }
     return req;
+  },
+  getLeaveQuota() {
+    return { total: 15 };
+  },
+
+  /* ----- Batches ----- */
+  getBatches() {
+    return safe(db.batches, []);
+  },
+  addBatch(batch) {
+    const item = {
+      id: nextId("b", db.batches || []),
+      internCount: 0,
+      status: "Upcoming",
+      ...batch,
+    };
+    db.batches.push(item);
+    persist();
+    return item;
+  },
+  updateBatch(id, patch) {
+    const batch = (db.batches || []).find((b) => b.id === id);
+    if (batch) {
+      Object.assign(batch, patch);
+      persist();
+    }
+    return batch;
+  },
+  deleteBatch(id) {
+    const idx = (db.batches || []).findIndex((b) => b.id === id);
+    if (idx >= 0) {
+      const [removed] = db.batches.splice(idx, 1);
+      persist();
+      return removed;
+    }
+    return null;
+  },
+
+  /* Mark expired batches Completed / today's ranges Active (kept simple for demo) */
+  syncBatchStatuses() {
+    const today = new Date().toISOString().slice(0, 10);
+    (db.batches || []).forEach((b) => {
+      if (b.status === "Completed") return;
+      if (b.endDate && b.endDate < today) b.status = "Completed";
+      else if (b.startDate && b.startDate <= today) b.status = "Active";
+    });
+    persist();
   },
 
   getAwayToday() {

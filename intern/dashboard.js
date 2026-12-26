@@ -74,10 +74,10 @@ if (session) {
   function paintClock() {
     const open = Store.openTimeLog();
     if (open) {
-      clockBtn.textContent = `Clock Out · since ${fmtTime(open.in)}`;
+      clockBtn.textContent = `Check Out · since ${fmtTime(open.in)}`;
       clockBtn.classList.add("clocked-in");
     } else {
-      clockBtn.textContent = "Clock In";
+      clockBtn.textContent = "Check In";
       clockBtn.classList.remove("clocked-in");
     }
   }
@@ -89,11 +89,11 @@ if (session) {
       const entry = Store.clockOut(new Date().toISOString());
       const hours = ((new Date(entry.out) - new Date(entry.in)) / 3600000).toFixed(1);
       markTodayPresent(fmtTime(entry.in), fmtTime(entry.out), Number(hours));
-      showPortalToast(`Clocked out at ${fmtTime(entry.out)} — ${hours} hours logged.`, "success");
+      showPortalToast(`Checked out at ${fmtTime(entry.out)} — ${hours} hours logged.`, "success");
     } else {
       const entry = Store.clockIn(new Date().toISOString());
       markTodayPresent(fmtTime(entry.in), "—", "");
-      showPortalToast(`Clocked in at ${fmtTime(entry.in)}. Have a productive day!`, "success");
+      showPortalToast(`Checked in at ${fmtTime(entry.in)}. Have a productive day!`, "success");
     }
     paintClock();
     paintLiveClock();
@@ -125,8 +125,8 @@ if (session) {
   function refreshKPIs() {
     const logs = Store.getAttendanceLogs();
     const present = logs.filter((l) => l.status === "Present").length;
-    document.getElementById("i-kpi-att").textContent = (me.attendancePct || 92) + "%";
-    document.getElementById("i-kpi-present").textContent = Math.max(present, me.presentDays || 22);
+    document.getElementById("i-kpi-att").textContent = (me.attendancePct || 0) + "%";
+    document.getElementById("i-kpi-present").textContent = Math.max(present, me.presentDays || 0);
   }
   refreshKPIs();
   document.getElementById("i-kpi-done").textContent = done;
@@ -278,8 +278,8 @@ if (session) {
   });
 
   /* ---------- Leave balance ---------- */
-  document.getElementById("i-leave-left").textContent = me.leaveBalance || 12;
-  document.getElementById("i-leave-used").textContent = me.leaveUsed || 3;
+  document.getElementById("i-leave-left").textContent = me.leaveBalance || 0;
+  document.getElementById("i-leave-used").textContent = me.leaveUsed || 0;
 
   /* ---------- Announcements ---------- */
   document.getElementById("i-announcements").innerHTML =

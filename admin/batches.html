@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Batches Management · Aqvero Technologies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/portal.css" />
+  </head>
+  <body>
+    <div class="portal">
+      <div id="sidebar-root"></div>
+      <div class="main-area">
+        <header id="header-root"></header>
+        <main class="page-content">
+          <div class="page-heading" style="margin-bottom: 20px">
+            <h1>Batches Management</h1>
+            <p>Create, assign, and monitor every internship batch.</p>
+          </div>
+
+          <section class="summary-strip">
+            <div class="card summary-card">
+              <span class="kpi-icon" data-icon="layers"></span>
+              <div><strong id="bm-total">—</strong><span>Total Batches</span></div>
+            </div>
+            <div class="card summary-card">
+              <span class="kpi-icon green" data-icon="check"></span>
+              <div><strong id="bm-active">—</strong><span>Active Batches</span></div>
+            </div>
+            <div class="card summary-card">
+              <span class="kpi-icon blue-card" data-icon="clock"></span>
+              <div><strong id="bm-upcoming">—</strong><span>Upcoming Batches</span></div>
+            </div>
+            <div class="card summary-card">
+              <span class="kpi-icon amber" data-icon="graduation"></span>
+              <div><strong id="bm-interns">—</strong><span>Total Enrolled Interns</span></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="filter-bar">
+              <div class="search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="search" id="bm-search" placeholder="Search batch code or mentor..." />
+              </div>
+              <select class="select" id="bm-dept"></select>
+              <select class="select" id="bm-status"></select>
+              <button class="btn btn-primary" id="bm-add">+ Create New Batch</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Batch Code</th>
+                    <th>Department</th>
+                    <th>Assigned Mentor</th>
+                    <th>Duration</th>
+                    <th>Enrolled Interns</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="bm-body"></tbody>
+              </table>
+            </div>
+
+            <div class="table-footer">
+              <span id="bm-count"></span>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Create modal -->
+    <div class="modal-backdrop" id="bm-create-modal">
+      <div class="modal">
+        <h3>Create New Batch</h3>
+        <p class="modal-sub">Opens a new internship batch for a department.</p>
+        <div id="bm-create-body"></div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="bm-create-cancel">Cancel</button>
+          <button class="btn btn-primary" id="bm-create-save">Create Batch</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit / assign mentor modal -->
+    <div class="modal-backdrop" id="bm-edit-modal">
+      <div class="modal">
+        <h3 id="bm-edit-title">Edit Batch</h3>
+        <p class="modal-sub">Update details or reassign the mentor.</p>
+        <div id="bm-edit-body"></div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="bm-edit-cancel">Cancel</button>
+          <button class="btn btn-primary" id="bm-edit-save">Save Changes</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- View interns modal -->
+    <div class="modal-backdrop" id="bm-interns-modal">
+      <div class="modal">
+        <h3 id="bm-interns-title">Interns</h3>
+        <p class="modal-sub">Enrolled interns for this batch</p>
+        <div class="detail-rows" id="bm-interns-rows"></div>
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="bm-interns-close">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="../components/icons.js"></script>
+    <script type="module" src="../js/storage.js"></script>
+    <script type="module" src="../js/auth.js"></script>
+    <script type="module" src="../js/routing.js"></script>
+    <script type="module" src="../components/sidebar.js"></script>
+    <script type="module" src="../components/header.js"></script>
+    <script type="module" src="../js/batches.js"></script>
+    <script type="module" src="batches.js"></script>
+  </body>
+</html>

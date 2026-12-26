@@ -193,10 +193,6 @@
           </div>
           <select class="field has-label" id="su-batch" aria-label="Batch">
             <option value="" selected>Select Batch</option>
-            <option>B-2025-01</option>
-            <option>B-2025-02</option>
-            <option>B-2025-03</option>
-            <option>B-2026-01</option>
           </select>
           <p class="field-error" id="su-error" role="alert"></p>
           <div class="modal-actions">
@@ -251,5 +247,7 @@
     <script type="module" src="/js/auth.js"></script>
     <script type="module" src="/js/routing.js"></script>
     <script type="module" src="/script.js"></script>
+    <!-- EmailJS SDK — real OTP email delivery (optional; falls back to demo validation when unconfigured) -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   </body>
 </html>

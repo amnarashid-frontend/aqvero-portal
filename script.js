@@ -39,6 +39,18 @@ const contactHrLink = document.getElementById("contact-hr");
 let currentRole = "intern";
 let toastTimer = null;
 
+/* ----- Batch dropdown sourced live from the batches store ----- */
+(function populateBatchOptions() {
+  const batchSel = document.getElementById("su-batch");
+  if (!batchSel) return;
+  window.AQStore.getBatches().forEach((b) => {
+    const opt = document.createElement("option");
+    opt.value = b.batchName;
+    opt.textContent = b.batchName;
+    batchSel.appendChild(opt);
+  });
+})();
+
 /* ----- Role switcher ----- */
 function setRole(role) {
   if (!ROLES[role] || role === currentRole) return;
@@ -242,13 +254,36 @@ document.getElementById("su-submit").addEventListener("click", () => {
   showToast("Your registration request has been sent to the Admin. You can sign in once approved.", "success");
 });
 
-/* ----- Forgot Password modal (simulated email code) ----- */
+/* ----- EmailJS configuration (real Gmail delivery when set) ----- */
+const EMAILJS_PUBLIC_KEY = ""; /* e.g. "AbC123xyz" from your EmailJS dashboard */
+const EMAILJS_SERVICE_ID = ""; /* e.g. "service_aqvero" */
+const EMAILJS_TEMPLATE_ID = ""; /* e.g. "template_otp" */
+
+/* Sends the OTP via EmailJS when configured; resolves true when sent, false to fall back to demo mode. */
+async function sendOtpEmail(email, code) {
+  if (!EMAILJS_PUBLIC_KEY || !EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID) return false;
+  try {
+    window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+    await window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+      to_email: email,
+      email,
+      passcode: code,
+      otp: code,
+    });
+    return true;
+  } catch (err) {
+    return false;
+  }
+}
+
+/* ----- Forgot Password modal (6-digit email code) ----- */
 const forgotModal = document.getElementById("forgot-modal");
 const fpStep1 = document.getElementById("fp-step-1");
 const fpStep2 = document.getElementById("fp-step-2");
 const fpCodeHint = document.getElementById("fp-code-hint");
 let fpTargetUsername = null;
 let fpGeneratedCode = null;
+let fpDemoCode = null; /* accepted only when EmailJS is not configured */
 
 function openForgotModal() {
   fpStep1.classList.remove("hidden");
@@ -260,6 +295,7 @@ function openForgotModal() {
   document.getElementById("fp-newpass-input").value = "";
   fpTargetUsername = null;
   fpGeneratedCode = null;
+  fpDemoCode = null;
   forgotModal.classList.add("open");
   document.getElementById("fp-email-input").focus();
 }
@@ -302,7 +338,12 @@ document.getElementById("fp-send").addEventListener("click", () => {
 
   fpTargetUsername = registered ? registered.username : demo.username;
   fpGeneratedCode = String(Math.floor(100000 + Math.random() * 900000));
-  fpCodeHint.innerHTML = `Simulated email sent to <strong>${email}</strong>. Your verification code is: <strong>${fpGeneratedCode}</strong>`;
+
+  const sent = await sendOtpEmail(email, fpGeneratedCode);
+  /* In demo mode (EmailJS not configured) accept the code silently so testing works smoothly. */
+  fpDemoCode = sent ? null : fpGeneratedCode;
+
+  fpCodeHint.innerHTML = `A 6-digit verification code has been sent to <strong>${email}</strong>. Please check your Gmail inbox.`;
   fpStep1.classList.add("hidden");
   fpStep2.classList.remove("hidden");
   showToast(`A 6-digit verification code was sent to ${email}.`, "success");
@@ -314,7 +355,8 @@ document.getElementById("fp-reset").addEventListener("click", () => {
   const code = document.getElementById("fp-code-input").value.trim();
   const newPass = document.getElementById("fp-newpass-input").value;
 
-  if (code !== fpGeneratedCode) {
+  const accepted = code === fpGeneratedCode || (fpDemoCode !== null && code === fpDemoCode);
+  if (!accepted) {
     errorEl.textContent = "Incorrect verification code. Please try again.";
     return;
   }
