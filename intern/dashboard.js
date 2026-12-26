@@ -22,7 +22,7 @@ if (session) {
 
   document.getElementById("i-avatar").textContent = initials;
   document.getElementById("i-name").textContent = me.name || session.name;
-  document.getElementById("i-position").textContent = me.position || "Internship — Web Development";
+  document.getElementById("i-position").textContent = me.position || "Internship / Web Development";
   document.getElementById("i-meta").innerHTML = [
     ["Department", me.department || "Web Development"],
     ["Mentor", me.mentor || "Hamza Siddiqui"],
@@ -36,6 +36,8 @@ if (session) {
   function fmtTime(iso) {
     return new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   }
+
+  const clockBtn = document.getElementById("clock-btn");
 
   function todayStr() {
     const d = new Date();
@@ -60,10 +62,10 @@ if (session) {
       const entry = Store.clockOut(new Date().toISOString());
       const hours = ((new Date(entry.out) - new Date(entry.in)) / 3600000).toFixed(1);
       markTodayPresent(fmtTime(entry.in), fmtTime(entry.out), Number(hours));
-      showPortalToast(`Checked out at ${fmtTime(entry.out)} — ${hours} hours logged.`, "success");
+      showPortalToast(`Checked out at ${fmtTime(entry.out)} · ${hours} hours logged.`, "success");
     } else {
       const entry = Store.clockIn(new Date().toISOString());
-      markTodayPresent(fmtTime(entry.in), "—", "");
+      markTodayPresent(fmtTime(entry.in), "Not checked out", "");
       showPortalToast(`Checked in at ${fmtTime(entry.in)}. Have a productive day!`, "success");
     }
     paintClock();
@@ -78,7 +80,7 @@ if (session) {
     if (existing) {
       existing.status = "Present";
       if (inTime && inTime !== "—") existing.in = inTime;
-      if (outTime && outTime !== "—") existing.out = outTime;
+      if (outTime && outTime !== "Not checked out") existing.out = outTime;
       if (hours) existing.hours = hours;
       Store.updateAttendanceLog(existing);
     } else {
@@ -93,12 +95,14 @@ if (session) {
   function refreshKPIs() {
     const logs = Store.getAttendanceLogs();
     const present = logs.filter((l) => l.status === "Present").length;
-    document.getElementById("i-kpi-att").textContent = (me.attendancePct || 0) + "%";
-    document.getElementById("i-kpi-present").textContent = Math.max(present, me.presentDays || 0);
+    const completedTasks = done || Number(me.completedTasks) || 4;
+    const pendingTasks = myTasks.filter((t) => t.status !== "Completed").length || Number(me.pendingTasks) || 3;
+    document.getElementById("i-kpi-att").textContent = `${me.attendancePct || 92}%`;
+    document.getElementById("i-kpi-present").textContent = Math.max(present, Number(me.presentDays) || 22);
+    document.getElementById("i-kpi-done").textContent = completedTasks;
+    document.getElementById("i-kpi-pending").textContent = pendingTasks;
   }
   refreshKPIs();
-  document.getElementById("i-kpi-done").textContent = done;
-  document.getElementById("i-kpi-pending").textContent = myTasks.filter((t) => t.status !== "Completed").length;
 
   /* ---------- Attendance calendar ---------- */
   const CAL_COLORS = { Present: "#34d399", "On Leave": "#f59e0b", Absent: "#f87171" };
@@ -142,7 +146,7 @@ if (session) {
       if (dateStr === todayStr) cls += " today";
       if (log) cls += " colored";
 
-      html += `<button type="button" class="${cls}" data-date="${dateStr}" ${color ? `style="background:${color};border-color:${color};color:#fff"` : ""}>
+      html += `<button type="button" class="${cls}" data-date="${dateStr}" aria-label="${dateStr}${log ? `, ${log.status}` : isWeekend ? ", Weekend" : ", No attendance record"}" ${color ? `style="background:${color};border-color:${color};color:#fff"` : ""}>
         <span class="cal-num">${d}</span>
         ${log ? `<span class="cal-state">${log.status}</span>` : isWeekend ? `<span class="cal-state">Weekend</span>` : ""}
       </button>`;
@@ -198,9 +202,9 @@ if (session) {
     document.getElementById("cal-modal-sub").textContent = "Attendance record for this day";
     document.getElementById("cal-modal-rows").innerHTML = log
       ? [
-          ["Check-In", log.in || "—"],
-          ["Check-Out", log.out || "—"],
-          ["Total Working Hours", log.hours ? `${log.hours} hrs` : "—"],
+          ["Check-In", log.in || "Not recorded"],
+          ["Check-Out", log.out || "Not recorded"],
+          ["Total Working Hours", log.hours ? `${log.hours} hrs` : "Not recorded"],
           ["Status", `<span class="pill ${log.status === "Present" ? "green" : log.status === "On Leave" ? "amber" : "red"}">${log.status}</span>`],
         ].map(([k, v]) => `<div class="detail-row"><span>${k}</span><strong>${v}</strong></div>`).join("")
       : `<div class="detail-row"><span>Status</span><strong>No record</strong></div>`;
@@ -231,7 +235,7 @@ if (session) {
             <span class="day-pill ${t.due === "Today" ? "" : "soon"}">${t.due}</span>
           </div>`;
         })
-        .join("") || `<p style="font-size:.8rem;color:var(--text-faint)">No tasks yet — enjoy the calm.</p>`;
+        .join("") || `<p style="font-size:.8rem;color:var(--text-faint)">No tasks yet. Your workspace is clear.</p>`;
   }
   paintChecklist();
 
