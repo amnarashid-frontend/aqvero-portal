@@ -137,12 +137,104 @@ const SEED = {
     { id: "b-004", batchName: "B-2026-01", department: "App Development", assignedMentor: "Meera Iyer", startDate: "2026-01-06", endDate: "2026-06-30", internCount: 1, status: "Completed" },
   ],
 
+  /* ----- Projects Management ----- */
+  projects: [
+    {
+      id: "p-001",
+      title: "Aqvero Intern Portal",
+      clientOrCategory: "Internal Product",
+      batch: "B-2025-01",
+      leadMentor: "Hamza Siddiqui",
+      teamMembers: ["Amna Tariq", "Rahul Verma"],
+      progressPct: 72,
+      deadline: "2026-01-30",
+      status: "In Progress",
+    },
+    {
+      id: "p-002",
+      title: "AI Support Knowledge Base",
+      clientOrCategory: "AI & Machine Learning",
+      batch: "B-2025-02",
+      leadMentor: "Meera Iyer",
+      teamMembers: ["Karan Mehta", "Sofia D'Souza"],
+      progressPct: 38,
+      deadline: "2026-02-20",
+      status: "Planning",
+    },
+    {
+      id: "p-003",
+      title: "Design System Refresh",
+      clientOrCategory: "UI/UX Design",
+      batch: "B-2025-02",
+      leadMentor: "Hamza Siddiqui",
+      teamMembers: ["Priya Nair"],
+      progressPct: 100,
+      deadline: "2025-12-20",
+      status: "Completed",
+    },
+  ],
+
+  /* ----- Intern Performance Evaluations ----- */
+  evaluations: [
+    {
+      id: "ev-001",
+      internId: "i-001",
+      internName: "Amna Tariq",
+      ratings: { technicalSkills: 9, communication: 8, punctualityAttendance: 9, taskQuality: 9, teamwork: 8 },
+      overallScore: 86,
+      remarks: "Strong delivery quality and dependable collaboration.",
+      evaluatedBy: "Hamza Siddiqui",
+      month: "December 2026",
+    },
+    {
+      id: "ev-002",
+      internId: "i-002",
+      internName: "Rahul Verma",
+      ratings: { technicalSkills: 8, communication: 7, punctualityAttendance: 8, taskQuality: 8, teamwork: 7 },
+      overallScore: 76,
+      remarks: "Good technical progress; continue improving communication during reviews.",
+      evaluatedBy: "Hamza Siddiqui",
+      month: "December 2026",
+    },
+    {
+      id: "ev-003",
+      internId: "i-003",
+      internName: "Priya Nair",
+      ratings: { technicalSkills: 9, communication: 9, punctualityAttendance: 8, taskQuality: 9, teamwork: 9 },
+      overallScore: 88,
+      remarks: "Excellent design thinking and team ownership.",
+      evaluatedBy: "Hamza Siddiqui",
+      month: "December 2026",
+    },
+  ],
+
   /* ----- Sign-up requests awaiting Admin approval ----- */
   pendingRegistrations: [],
 
   /* ----- Self-registered accounts approved by Admin ----- */
   registeredUsers: [],
 };
+
+function normalizeTaskRecord(task) {
+  const legacyStatus = task.status === "Under Review" ? "Submitted" : task.status === "Completed" ? "Approved" : task.status;
+  return {
+    id: task.id || nextId("k", []),
+    title: task.title || "Untitled task",
+    description: task.description || task.subtitle || "Task details will be shared by your mentor.",
+    assignedTo: task.assignedTo || "",
+    assignedBy: task.assignedBy || "HR Operations",
+    batch: task.batch || "",
+    project: task.project || "",
+    dueDate: task.dueDate || "",
+    dueLabel: task.dueLabel || "",
+    priority: task.priority || "Medium",
+    status: legacyStatus || "Pending",
+    submissionLinkOrNotes: task.submissionLinkOrNotes || task.notes || "",
+    mentorFeedback: task.mentorFeedback || "",
+    ...task,
+    status: legacyStatus || "Pending",
+  };
+}
 
 function loadDB() {
   try {
@@ -153,12 +245,14 @@ function loadDB() {
       for (const key of Object.keys(SEED)) {
         if (!(key in parsed)) parsed[key] = JSON.parse(JSON.stringify(SEED[key]));
       }
+      parsed.taskList = (parsed.taskList || []).map(normalizeTaskRecord);
       return parsed;
     }
   } catch (e) {
     /* corrupted storage — reseed below */
   }
   const seeded = JSON.parse(JSON.stringify(SEED));
+  seeded.taskList = seeded.taskList.map(normalizeTaskRecord);
   localStorage.setItem(STORE_KEY, JSON.stringify(seeded));
   return seeded;
 }
@@ -240,10 +334,41 @@ window.AQStore = {
     return safe(db.taskList, []);
   },
   addTask(task) {
-    const item = { id: nextId("k", db.taskList || []), status: "Pending", priority: "Medium", ...task };
+    const item = normalizeTaskRecord({
+      id: nextId("k", db.taskList || []),
+      status: "Pending",
+      priority: "Medium",
+      ...task,
+    });
     db.taskList.unshift(item);
     persist();
     return item;
+  },
+  updateTaskStatus(id, status) {
+    const task = (db.taskList || []).find((item) => item.id === id);
+    if (task) {
+      task.status = status;
+      persist();
+    }
+    return task;
+  },
+  submitTaskWork(id, submissionLinkOrNotes) {
+    const task = (db.taskList || []).find((item) => item.id === id);
+    if (task) {
+      task.submissionLinkOrNotes = submissionLinkOrNotes;
+      task.status = "Submitted";
+      persist();
+    }
+    return task;
+  },
+  reviewTaskSubmission(id, status, mentorFeedback) {
+    const task = (db.taskList || []).find((item) => item.id === id);
+    if (task) {
+      task.status = status;
+      task.mentorFeedback = mentorFeedback || "";
+      persist();
+    }
+    return task;
   },
 
   /* ----- Checklist (Things To Do) ----- */
@@ -468,6 +593,60 @@ window.AQStore = {
       return removed;
     }
     return null;
+  },
+
+  /* ----- Projects ----- */
+  getProjects() {
+    return safe(db.projects, []);
+  },
+  addProject(project) {
+    const item = {
+      id: nextId("p", db.projects || []),
+      clientOrCategory: "Internal Product",
+      teamMembers: [],
+      progressPct: 0,
+      status: "Planning",
+      ...project,
+    };
+    db.projects.push(item);
+    persist();
+    return item;
+  },
+  updateProject(id, patch) {
+    const project = (db.projects || []).find((item) => item.id === id);
+    if (project) {
+      Object.assign(project, patch);
+      if (project.progressPct >= 100) project.status = "Completed";
+      persist();
+    }
+    return project;
+  },
+
+  /* ----- Performance evaluations ----- */
+  getEvaluations() {
+    return safe(db.evaluations, []);
+  },
+  saveEvaluation(evaluation) {
+    const ratings = evaluation.ratings || {};
+    const values = [ratings.technicalSkills, ratings.communication, ratings.punctualityAttendance, ratings.taskQuality, ratings.teamwork].map(Number);
+    const overallScore = Math.round((values.reduce((sum, value) => sum + value, 0) / 50) * 100);
+    const item = {
+      id: evaluation.id || nextId("ev", db.evaluations || []),
+      ...evaluation,
+      overallScore,
+      month: evaluation.month || new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" }),
+    };
+    const index = (db.evaluations || []).findIndex((entry) => entry.id === item.id);
+    if (index >= 0) db.evaluations[index] = item;
+    else db.evaluations.unshift(item);
+
+    const intern = (db.interns || []).find((entry) => entry.id === item.internId || entry.name === item.internName);
+    if (intern) {
+      intern.avgScore = overallScore;
+      intern.score = overallScore;
+    }
+    persist();
+    return item;
   },
 
   /* ----- Sign-up requests (Admin approval workflow) ----- */
